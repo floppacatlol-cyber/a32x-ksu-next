@@ -10,17 +10,24 @@ permissions:
 jobs:
   tmate-session:
     runs-on: ubuntu-22.04
-    timeout-minutes: 3600
+    timeout-minutes: 36000
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Update system and install tmate
+      - name: Update system and install tmate and other stuff
         run: |
           sudo apt update
-          sudo apt install -y tmate
-
+          sudo apt install -y tmate bc build-essential libncurses5-dev libssl-dev libelf-dev bison flex unzip zip git python3
+          mkdir toolchains
+          git clone --depth=1 -b clang-12 https://github.com/H33CKER/toolchains toolchains/clang
+          git clone --depth=1 -b gcc-4.9 https://github.com/H33CKER/toolchains toolchains/gcc
+          wget https://sendit.sh/FJ8FE/IGVLj.zip
+          unzip IGVLj.zip
+          mkdir kernel_src
+          tar -xzf Kernel.tar.gz -C kernel_src
+          
       - name: Set hostname to ubuntu
         run: |
           sudo hostnamectl set-hostname ubuntu
